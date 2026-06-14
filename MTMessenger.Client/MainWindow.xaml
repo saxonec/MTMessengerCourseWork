@@ -1,0 +1,47 @@
+﻿<Window x:Class="MTMessenger.Client.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MTMessenger - Вход" 
+        SizeToContent="Height" Width="340" 
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        Background="#F0F2F5" FontFamily="Segoe UI">
+
+    <Grid Margin="0,10,0,20">
+        <Border Background="White" CornerRadius="12" Margin="25,15,25,15" VerticalAlignment="Center">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="15" ShadowDepth="2" Opacity="0.1" Color="Black"/>
+            </Border.Effect>
+
+            <StackPanel Margin="25">
+                <Ellipse Width="60" Height="60" Fill="#25D366" Margin="0,0,0,10"/>
+                <TextBlock Text="MTMessenger" FontSize="20" FontWeight="Bold" Foreground="#111B21" TextAlignment="Center" Margin="0,0,0,20"/>
+
+                <TextBlock Text="Имя пользователя (до 15 симв.)" Margin="0,0,0,5" Foreground="#667781" FontSize="12" FontWeight="SemiBold"/>
+                <Border BorderBrush="#E9EDEF" BorderThickness="1" CornerRadius="6" Margin="0,0,0,15" Background="#F0F2F5">
+                    <TextBox x:Name="UsernameBox" MaxLength="15" Background="Transparent" BorderThickness="0" Padding="8" FontSize="14"/>
+                </Border>
+
+                <TextBlock Text="IP-адрес сервера" Margin="0,0,0,5" Foreground="#667781" FontSize="12" FontWeight="SemiBold"/>
+                <Border BorderBrush="#E9EDEF" BorderThickness="1" CornerRadius="6" Margin="0,0,0,25" Background="#F0F2F5">
+                    <TextBox x:Name="IpBox" Text="127.0.0.1" Background="Transparent" BorderThickness="0" Padding="8" FontSize="14"/>
+                </Border>
+
+                <Button x:Name="ConnectButton" Click="ConnectButton_Click" Cursor="Hand">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="BtnBorder" Background="#25D366" CornerRadius="8" Padding="10">
+                                <TextBlock Text="ПОДКЛЮЧИТЬСЯ" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="BtnBorder" Property="Background" Value="#128C7E"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
